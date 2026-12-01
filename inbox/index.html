@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="color-scheme" content="light">
+  <title>Received inventory · NowOps</title>
+  <style>
+    :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#193127;background:#f3f6f2;font-synthesis:none;line-height:1.5;--green:#08753d;--line:#dce4dc;--muted:#536459}
+    *{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer}button:disabled{cursor:wait;opacity:.55}button:focus-visible,a:focus-visible{outline:3px solid #d5ae34;outline-offset:3px}[hidden]{display:none!important}
+    header{background:#fff;border-bottom:1px solid var(--line)}.header-inner{max-width:1024px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:750;letter-spacing:-.4px}.mark{display:grid;place-items:center;width:35px;height:35px;border-radius:10px;background:var(--green);color:white;font-size:22px}.private-label{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+    main{max-width:1024px;margin:auto;padding:30px 24px 48px}.eyebrow{margin:0 0 5px;font-size:12px;letter-spacing:1.7px;font-weight:750;text-transform:uppercase;color:var(--green)}h1{margin:0;font-size:clamp(28px,5vw,38px);letter-spacing:-1.1px;line-height:1.15}h2{margin:0;font-size:21px;letter-spacing:-.35px}.intro{max-width:650px;margin:12px 0 24px;color:var(--muted);font-size:16px}
+    .controls{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}.tabs{display:flex;padding:4px;background:#e7ede6;border-radius:13px;gap:4px}.tab{border:0;border-radius:10px;background:transparent;color:var(--muted);font-weight:700;min-height:44px;padding:10px 22px}.tab[aria-selected=true]{background:#fff;color:#0c5b32;box-shadow:0 1px 5px #173b2414}.button{border:1px solid var(--line);border-radius:11px;background:#fff;color:#145b35;font-weight:700;min-height:44px;padding:10px 16px}.button.primary{background:var(--green);color:#fff;border-color:var(--green)}.button.quiet{font-size:13px;color:var(--muted);padding:8px 12px;min-height:40px}
+    .notice{border:1px solid var(--line);border-radius:13px;background:#fff;padding:14px 16px;margin:0 0 18px;color:var(--muted);font-size:14px}.notice.error{border-color:#ddbdb4;color:#813525;background:#fff7f4}.notice.demo{border-color:#e0d1a7;background:#fff9e9;color:#70551f}.notice:empty{display:none}.status{margin:0 0 14px;color:var(--muted);font-size:14px;min-height:22px}.status.error{color:#8a3526}.records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:15px}.store-id{font-size:12px;letter-spacing:1.1px;color:var(--muted);text-transform:uppercase;font-weight:750;margin:0 0 3px}.badge{display:inline-flex;padding:4px 9px;border-radius:20px;background:#e6f2e8;color:#126437;white-space:nowrap;font-size:12px;font-weight:750}.badge.demo{background:#fff1cc;color:#775719}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:0 0 16px}.detail-grid div{min-width:0}.detail-grid dt{color:var(--muted);font-size:12px;margin:0 0 2px}.detail-grid dd{margin:0;font-size:14px;font-weight:650;overflow-wrap:anywhere}.received{font-size:13px;color:var(--muted);padding-top:14px;border-top:1px solid #e8ede7;margin:0 0 5px}.receipt{font-size:11px;color:#68766c;overflow-wrap:anywhere;margin:0 0 18px}.download-buttons{display:grid;gap:9px}.download-note{font-size:12px;color:var(--muted);margin:10px 0 0;min-height:0}.download-note.error{color:#8a3526}.empty{background:#fff;border:1px dashed #cad7cb;border-radius:18px;padding:40px 24px;text-align:center}.empty h2{font-size:22px}.empty p{margin:10px auto 0;color:var(--muted);max-width:480px}.pagination{text-align:center;margin:24px 0 0}.footnote{font-size:12px;color:#657369;margin:28px 0 0;max-width:750px}.locked{max-width:650px}.locked .button{margin-top:18px}.closed-mark{font-size:26px;color:var(--green);margin-bottom:10px}
+    @media(max-width:680px){.header-inner{padding:14px 16px;gap:8px}.private-label{display:none}main{padding:26px 16px 36px}.records{grid-template-columns:1fr}.card{padding:20px}.tab{padding:10px 18px}.controls{gap:10px}.button.quiet{max-width:155px;line-height:1.25}.intro{font-size:15px}.empty{padding:32px 20px}}
+    @media(prefers-reduced-motion:no-preference){button{transition:background-color .12s,color .12s}}
+  </style>
+  <script src="../assets/core.js" defer></script>
+</head>
+<body>
+  <header><div class="header-inner"><div class="brand"><span class="mark" aria-hidden="true">N</span><span>NowOps</span></div><span class="private-label">Private inventory inbox</span><button class="button quiet" id="close-inbox" type="button">Close private inbox</button></div></header>
+  <main>
+    <p class="eyebrow">Monthly inventory</p>
+    <h1>Received inventory</h1>
+    <p class="intro">Review the counts received from your stores. Each record is stored privately and includes the complete inventory file.</p>
+    <div id="access-notice" class="notice" role="status" hidden></div>
+    <section id="locked" class="empty locked" hidden aria-labelledby="locked-title"><div class="closed-mark" aria-hidden="true">●</div><h2 id="locked-title">Open your private inbox link</h2><p id="locked-copy">Use the private reviewer link supplied by NowOps to view received counts. The manager inventory links cannot open this inbox.</p></section>
+    <section id="inbox" hidden aria-label="Inventory receipts">
+      <div class="controls"><div class="tabs" role="tablist" aria-label="Inventory type"><button id="tab-live" class="tab" type="button" role="tab" aria-selected="true" aria-controls="records">Live counts</button><button id="tab-demo" class="tab" type="button" role="tab" aria-selected="false" aria-controls="records">Demo tests</button></div><button id="refresh" class="button" type="button">Refresh</button></div>
+      <p id="demo-notice" class="notice demo" hidden>Demo records contain practice quantities. They are kept separate from live inventory.</p>
+      <p id="list-status" class="status" role="status" aria-live="polite"></p>
+      <div id="empty" class="empty" hidden><h2 id="empty-title">Nothing received yet</h2><p id="empty-copy">Live inventory counts appear here after a manager successfully submits them.</p></div>
+      <div id="records" class="records" role="tabpanel" aria-labelledby="tab-live"></div>
+      <div class="pagination"><button id="load-more" class="button" type="button" hidden>Show older counts</button></div>
+      <p class="footnote">Times are shown in British Columbia time. The complete TXT file preserves the submitted record. The Excel CSV is a spreadsheet copy. Keep this reviewer link private; it gives access to received counts.</p>
+    </section>
+  </main>
+  <noscript><p style="margin:24px">Enable JavaScript in your browser to open the private inventory inbox.</p></noscript>
+  <script>
+  (() => {
+    'use strict';
+    const ENDPOINT='https://mkkyhklrtorhgsfsnjqg.supabase.co/functions/v1/inventory-submit';
+    const STORAGE_KEY='nowops.inventory.inbox.access';
+    const TOKEN=/^[a-f0-9]{64}$/;
+    const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+    const SAFE_ID=/^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/;
+    const MAX_PAGES=10,MAX_RESPONSE_BYTES=4*1024*1024;
+    const $=id=>document.getElementById(id);
+    let token='',mode='live',epoch=0,pageCount=0,nextBefore=null,busy=false,closed=false;
+    let seen=new Set();
+    const activeRequests=new Set();
+    const text=(tag,value,className)=>{const node=document.createElement(tag);node.textContent=value;if(className)node.className=className;return node;};
+    const validDate=value=>typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value+'T00:00:00Z'))&&new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
+    const validTime=value=>typeof value==='string'&&value.length<=40&&Number.isFinite(Date.parse(value));
+    const validCursor=value=>typeof value==='string'&&value.length>0&&value.length<=300;
+    const integer=value=>Number.isSafeInteger(value)&&value>=0&&value<=1000000;
+    const formatDate=value=>new Intl.DateTimeFormat('en-CA',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+    const formatTime=value=>new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/Vancouver',timeZoneName:'short'}).format(new Date(value));
+    function message(value,error=false){$('list-status').textContent=value;$('list-status').className='status'+(error?' error':'');}
+    function controls(){
+      $('refresh').disabled=busy;
+      $('refresh').textContent=busy?'Loading…':'Refresh';
+      $('load-more').disabled=busy;
+      $('load-more').hidden=!nextBefore||pageCount>=MAX_PAGES||closed;
+      $('tab-live').setAttribute('aria-selected',String(mode==='live'));
+      $('tab-demo').setAttribute('aria-selected',String(mode==='demo'));
+      $('records').setAttribute('aria-labelledby','tab-'+mode);
+      $('demo-notice').hidden=mode!=='demo';
+    }
+    function abortRequests(){for(const controller of activeRequests)controller.abort();activeRequests.clear();}
+    function removeFragment(){try{const url=new URL(location.href);url.hash='';history.replaceState(null,'',url.pathname+url.search);}catch{}}
+    function readAccess(){
+      let fragment='';
+      try{fragment=new URLSearchParams(location.hash.slice(1)).get('access')||'';}catch{}
+      if(TOKEN.test(fragment)){
+        token=fragment;
+        let persisted=false;
+        try{sessionStorage.setItem(STORAGE_KEY,token);persisted=sessionStorage.getItem(STORAGE_KEY)===token;}catch{}
+        if(persisted)removeFragment();
+        else{$('access-notice').textContent='This browser could not remember access for this tab. Keep your private link to reopen the inbox.';$('access-notice').hidden=false;}
+      }else if(fragment){
+        $('access-notice').textContent='This reviewer link is incomplete. Open the full private inbox link you were sent.';$('access-notice').className='notice error';$('access-notice').hidden=false;
+      }else{
+        try{const stored=sessionStorage.getItem(STORAGE_KEY)||'';if(TOKEN.test(stored))token=stored;}catch{}
+      }
+      $('locked').hidden=!!token;$('inbox').hidden=!token;
+    }
+    function responseError(status){
+      if(status===401||status===403)return 'This private reviewer link is missing, expired or no longer active. Open the current private inbox link.';
+      if(status===404)return 'This inventory record could not be found. Refresh the inbox and try again.';
+      if(status===429)return 'The inbox is busy. Wait a moment, then try again.';
+      return 'The inbox could not be reached. Check your connection, then tap Refresh. Stored counts are unchanged.';
+    }
+    async function request(path){
+      const controller=new AbortController();activeRequests.add(controller);
+      const timer=setTimeout(()=>controller.abort(),20000);
+      try{
+        const response=await fetch(ENDPOINT+path,{method:'GET',headers:{Authorization:'Bearer '+token},credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
+        if(!response.ok)throw new Error(responseError(response.status));
+        const declared=Number(response.headers.get('content-length'));
+        if(Number.isFinite(declared)&&declared>MAX_RESPONSE_BYTES)throw new Error('The inbox response is too large to open safely. Try again or contact NowOps.');
+        const raw=await response.text();
+        if(new TextEncoder().encode(raw).length>MAX_RESPONSE_BYTES)throw new Error('The inbox response is too large to open safely. Try again or contact NowOps.');
+        try{return JSON.parse(raw);}catch{throw new Error('The inbox returned an unreadable response. Refresh and try again.');}
+      }catch(error){
+        if(error.name==='AbortError')throw new Error('The request did not finish. Check your connection and try again.');
+        if(error instanceof TypeError)throw new Error('The inbox could not be reached. Check your connection, then tap Refresh. Stored counts are unchanged.');
+        throw error;
+      }finally{clearTimeout(timer);activeRequests.delete(controller);}
+    }
+    function validItem(item){
+      return item&&typeof item==='object'&&UUID.test(item.receipt_id)&&typeof item.store_id==='string'&&/^\d{1,12}$/.test(item.store_id)&&typeof item.store_name==='string'&&item.store_name.length<=160&&item.mode===mode&&validDate(item.count_date)&&validTime(item.received_at)&&SAFE_ID.test(item.count_id)&&SAFE_ID.test(item.revision_id)&&Number.isSafeInteger(item.revision_number)&&item.revision_number>0&&typeof item.counter==='string'&&item.counter.length<=80&&TOKEN.test(item.payload_sha256)&&item.summary&&integer(item.summary.total)&&integer(item.summary.completed)&&item.summary.completed===item.summary.total&&integer(item.summary.items_total)&&integer(item.summary.unlisted_items);
+    }
+    function addDetail(list,label,value){const group=document.createElement('div');group.append(text('dt',label),text('dd',value));list.append(group);}
+    function card(item){
+      const article=document.createElement('article');article.className='card';
+      const top=document.createElement('div');top.className='card-top';const title=document.createElement('div');title.append(text('p','Store '+item.store_id,'store-id'),text('h2',item.store_name));top.append(title,text('span',item.mode==='demo'?'Demo received':'Received','badge'+(item.mode==='demo'?' demo':'')));
+      const details=document.createElement('dl');details.className='detail-grid';addDetail(details,'Count date',formatDate(item.count_date));addDetail(details,'Counted by',item.counter);addDetail(details,'Locations',item.summary.completed+' / '+item.summary.total+' complete');addDetail(details,'Items',String(item.summary.items_total)+(item.summary.unlisted_items?' + '+item.summary.unlisted_items+' unlisted':''));
+      const buttons=document.createElement('div');buttons.className='download-buttons';const csv=text('button','Download Excel CSV','button primary'),txt=text('button','Download complete TXT','button');csv.type=txt.type='button';buttons.append(csv,txt);const note=text('p','','download-note');note.setAttribute('role','status');note.setAttribute('aria-live','polite');
+      csv.addEventListener('click',()=>downloadRecord(item,'csv',[csv,txt],note));txt.addEventListener('click',()=>downloadRecord(item,'txt',[csv,txt],note));
+      article.append(top,details,text('p','Received '+formatTime(item.received_at),'received'),text('p','Receipt '+item.receipt_id+' · Revision '+item.revision_number,'receipt'),buttons,note);return article;
+    }
+    async function loadPage(append=false){
+      if(!token||closed||(append&&(busy||!nextBefore||pageCount>=MAX_PAGES)))return;
+      epoch++;const thisEpoch=epoch;abortRequests();busy=true;
+      if(!append){seen=new Set();pageCount=0;nextBefore=null;$('records').replaceChildren();$('empty').hidden=true;}
+      controls();message(append?'Loading older counts…':'Checking received counts…');
+      const cursor=append?nextBefore:null;
+      try{
+        const data=await request('/inbox?mode='+mode+(cursor?'&before='+encodeURIComponent(cursor):''));
+        if(closed||thisEpoch!==epoch)return;
+        if(!data||!Array.isArray(data.items)||data.items.length>50||!data.items.every(validItem)||(data.next_before!==null&&!validCursor(data.next_before))||(data.next_before&&data.next_before===cursor))throw new Error('The inbox response could not be verified. Refresh and try again.');
+        const fragment=document.createDocumentFragment();for(const item of data.items){if(!seen.has(item.receipt_id)){seen.add(item.receipt_id);fragment.append(card(item));}}
+        $('records').append(fragment);pageCount++;nextBefore=data.next_before;
+        $('empty').hidden=seen.size>0;$('empty-title').textContent=mode==='demo'?'No demo tests received':'Nothing received yet';$('empty-copy').textContent=mode==='demo'?'Practice submissions will appear here after a demo count is successfully submitted.':'Live inventory counts appear here after a manager successfully submits them.';
+        message(seen.size?seen.size+' '+(mode==='demo'?'demo record':'live count')+(seen.size===1?'':'s')+' shown'+(nextBefore&&pageCount>=MAX_PAGES?'. Display limit reached; refresh to return to the newest records.':'. Newest first.'):'Inbox is up to date.');
+      }catch(error){if(!closed&&thisEpoch===epoch)message(error.message,true);}
+      finally{if(thisEpoch===epoch){busy=false;controls();}}
+    }
+    function verifyDetail(data,item){
+      if(!window.NowOpsInventory||typeof NowOpsInventory.sha256!=='function'||typeof NowOpsInventory.snapshotCSV!=='function')throw new Error('The download tools did not load. Refresh the page and try again.');
+      if(!data||typeof data.raw_payload!=='string'||!data.receipt||!data.snapshot||data.receipt.status!=='received')throw new Error('This stored file could not be verified. No download was prepared.');
+      for(const key of ['receipt_id','store_id','count_date','mode','count_id','revision_id','payload_sha256'])if(data.receipt[key]!==item[key])throw new Error('This stored file does not match the selected receipt. Refresh and try again.');
+      if(NowOpsInventory.sha256(data.raw_payload)!==item.payload_sha256)throw new Error('The stored file did not pass its integrity check. No download was prepared. Contact NowOps with this receipt number.');
+      let snapshot;try{snapshot=JSON.parse(data.raw_payload);}catch{throw new Error('The stored file is unreadable. No download was prepared.');}
+      for(const key of ['store_id','count_date','mode','count_id','revision_id'])if(snapshot[key]!==item[key])throw new Error('The count identity does not match this receipt. No download was prepared.');
+      if(snapshot.schema_version!=='nowops.inventory.v3'||snapshot.submission_status!=='complete'||!Array.isArray(snapshot.locations)||!Array.isArray(snapshot.missing_items)||JSON.stringify(snapshot)!==JSON.stringify(data.snapshot))throw new Error('The stored count could not be verified. No download was prepared.');
+      return snapshot;
+    }
+    function saveFile(contents,type,name){const blob=new Blob([contents],{type}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+    async function downloadRecord(item,format,buttons,note){
+      if(closed||!token)return;const thisEpoch=epoch;buttons.forEach(button=>button.disabled=true);note.className='download-note';note.textContent='Checking the stored file…';
+      try{
+        const data=await request('/inbox/'+encodeURIComponent(item.receipt_id));if(closed||thisEpoch!==epoch)return;
+        const snapshot=verifyDetail(data,item),name='NowOps_Inventory_'+item.store_id+'_'+item.count_date+'_'+(item.mode==='demo'?'DEMO_':'')+item.revision_id;
+        saveFile(format==='csv'?NowOpsInventory.snapshotCSV(snapshot):data.raw_payload,format==='csv'?'text/csv;charset=utf-8':'text/plain;charset=utf-8',name+'.'+format);
+        note.textContent='Download prepared. Check your browser’s downloads.';
+      }catch(error){if(!closed&&thisEpoch===epoch){note.className='download-note error';note.textContent=error.message;}}
+      finally{buttons.forEach(button=>button.disabled=false);}
+    }
+    function changeMode(next){if(mode===next||closed)return;mode=next;loadPage(false);}
+    $('tab-live').addEventListener('click',()=>changeMode('live'));
+    $('tab-demo').addEventListener('click',()=>changeMode('demo'));
+    $('refresh').addEventListener('click',()=>loadPage(false));$('load-more').addEventListener('click',()=>loadPage(true));
+    $('close-inbox').addEventListener('click',()=>{
+      closed=true;epoch++;abortRequests();token='';seen.clear();nextBefore=null;busy=false;
+      let removed=false;try{sessionStorage.removeItem(STORAGE_KEY);removed=sessionStorage.getItem(STORAGE_KEY)===null;}catch{}
+      removeFragment();$('records').replaceChildren();$('inbox').hidden=true;$('locked').hidden=false;$('access-notice').hidden=true;
+      $('locked-title').textContent='Private inbox closed';$('locked-copy').textContent=removed?'This tab no longer has access. Open your private reviewer link when you need the inbox again.':'The inbox is closed. Close this browser tab to finish removing access from this session.';$('close-inbox').hidden=true;
+    });
+    readAccess();if(token)loadPage(false);
+  })();
+  </script>
+</body>
+</html>
