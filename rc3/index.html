@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><meta name="color-scheme" content="light"><title>NowOps Monthly Inventory · RC3 Practice</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#1f2b29;font:16px system-ui,-apple-system,BlinkMacSystemFont,sans-serif}main{max-width:790px;margin:auto;padding:20px 14px 70px}header{background:#173b30;color:white;padding:18px 20px;border-radius:16px}header .brand{letter-spacing:.12em;font-size:12px;font-weight:800;color:#c7ded4}h1{font-size:26px;margin:8px 0}h2{font-size:20px;margin:20px 0 9px}p{line-height:1.45;margin:8px 0}.notice{font-size:13px;color:#f2e9c2}.panel,.item{background:white;border:1px solid #d8dfda;border-radius:13px;padding:14px;margin:12px 0}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wide{grid-column:1/-1}label{display:block;font-size:13px;font-weight:650;color:#46514d}input,select,textarea,button{font:inherit}input,select,textarea{display:block;width:100%;padding:12px 10px;border:1px solid #abb8b1;border-radius:8px;background:#fff;color:#1f2b29;min-height:44px}button{padding:11px 13px;border:1px solid #b9c6bf;border-radius:9px;background:white;color:#173b30;font-weight:650;cursor:pointer;min-height:44px}button.primary{background:#205841;color:#fff;border-color:#205841}button:disabled{opacity:.5}button[aria-pressed=true]{background:#e0efe6;border-color:#438960}button:focus,input:focus,select:focus,textarea:focus{outline:3px solid #8ec2a7;outline-offset:1px}.subtle{color:#5d6b64;font-size:13px}.status{font-size:14px;font-weight:700;padding:8px 0}.warn{color:#8d3f12}.good{color:#1b6740}.sticky{position:sticky;top:0;background:#f6f7f5;padding:4px 0;z-index:2}.track{height:8px;background:#dbe3de;border-radius:8px;overflow:hidden}.track div{background:#347957;height:100%;width:0}.item h3{margin:0;font-size:19px}.pack{font-size:13px;color:#5d6b64}.location{border-top:1px solid #e4e9e5;margin-top:12px;padding-top:12px}.lochead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:9px}.lochead strong{font-size:15px}.mode-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}.mode-fields label:last-child:nth-child(odd){grid-column:1/-1}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.flag{padding:8px 10px;border-left:3px solid #b76b32;background:#fff5e8;font-size:13px}.empty{color:#456054}.review-row{padding:8px 0;border-bottom:1px solid #ddd;font-size:14px}.badge{font-size:12px;font-weight:600;white-space:nowrap;color:#52635a}.gone{display:none!important}#message{white-space:pre-wrap}textarea{min-height:88px}@media(max-width:430px){main{padding:12px 10px 70px}.panel,.item{padding:12px}.controls{grid-template-columns:1fr 1fr}h1{font-size:23px}}
+</style></head><body><main><header><div class="brand">NOWOPS / FOOD-01</div><h1>Monthly inventory</h1><p class="notice">RC3 · Practice catalog · Fictional counts only. Your draft saves on this device.</p></header>
+<section class="panel"><div class="controls"><label>Store<select id="store"><option value="practice">Practice store</option></select></label><label>Test count date<input id="date" type="date" value="2026-12-08" disabled></label><label class="wide">Counter (test name only)<input id="counter" placeholder="Example manager" autocomplete="off"></label></div><div id="save-status" role="status" aria-live="polite" class="status"></div><div id="message" class="subtle" role="status"></div><div class="actions"><button id="backup">Download draft copy</button><button id="restore" class="gone">Restore server draft</button></div></section>
+<div class="sticky"><section class="panel"><div id="progress" class="status"></div><div class="track" aria-hidden="true"><div id="bar"></div></div><div class="controls" style="margin-top:12px"><label>Search products<input id="search" placeholder="Product name"></label><label>Counting area<select id="area"><option value="ALL">All locations</option><option>FRONT</option><option>COOLER</option><option>FREEZER</option><option>DRY STORAGE</option></select></label><label>Show<select id="filter"><option value="all">All products</option><option value="unfinished">Not finished</option><option value="review">Needs review</option></select></label><button class="primary" id="review">Review test count</button></div></section></div>
+<div id="review-panel" class="panel gone" aria-live="polite"></div><div id="items"></div><section class="panel"><h2>Product missing from the list?</h2><p class="subtle">Record the product, location, original quantity and unit. No conversion will be invented.</p><textarea id="missing" placeholder="Example: 2 bags, cooler, product name"></textarea></section><p class="subtle">This test does not submit to Supabase or approve an inventory for Food Cost.</p></main>
+<script id="catalogs" type="application/json">{"practice":{"store_id":"practice","baseline_catalog_sha256":"163415eed386d10d086e2d3c26578b95050741ceea1fdf1e8aa1ca9bd1929247","items":[{"item_id":"demo-avocado","name":"Prepared avocado","short":"Avocado","pack":"","pack_status":"unconfirmed","related_item_ids":[],"groups":[{"id":"demo-prep-station","section":"FRONT","label":"Make line","fields":[{"field_id":"demo-observed-insert","kind":"prepped","count_unit":"insert","case_conversion_allowed":false,"units_per_case":null,"estimate":false,"mode_label":"Inserts observed","conversion_status":"practice","conversion_provenance":"Fictional practice unit; no measured yield."}],"allow_insert":true}]},{"item_id":"demo-syrup","name":"Fountain syrup (BIB)","short":"Syrup","pack":"1 × 10 L","pack_status":"stated_in_source_page","related_item_ids":[],"groups":[{"id":"demo-syrup-station","section":"FRONT","label":"Drink station","fields":[{"field_id":"demo-syrup-case","kind":"case","count_unit":"cases","case_conversion_allowed":true,"units_per_case":1,"estimate":false,"mode_label":"Full case","conversion_status":"pack_based","conversion_provenance":"Fictional practice pack."}],"allow_insert":false}]}]}}</script><script>/* FOOD-01 repair candidate. Pure functions; no networking, no production writes. */
+(function(root){'use strict';
+const MASS={kg:1000,g:1,lb:453.59237,oz:28.349523125};
+const VOLUME={l:1000,ml:1};
+const round=n=>Number(n.toPrecision(12));
+function number(raw,integer=false){const s=String(raw??'').trim();if(s==='')return null;if(!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(s)||s.length>24)throw Error('Enter a non-negative number');const n=Number(s);if(!Number.isFinite(n)||n<0||n>1e7||(integer&&!Number.isSafeInteger(n)))throw Error(integer?'Enter whole units':'Quantity is outside the allowed range');return n;}
+function pack(item){if(item.pack_status!=='stated_in_source_page')return null;const m=String(item.pack).trim().match(/^(\d+)\s*[×x]\s*(\d+(?:\.\d+)?)\s*(kg|g|lb|oz|ml|l|ct|ft)$/i);if(!m)return null;const n=Number(m[1]),size=Number(m[2]),unit=m[3].toLowerCase();return n>0&&size>0?{n,size,unit}:null;}
+// Physical counts are kept in the unit the manager actually sees at this location.
+const PORTION_UNITS = {
+ insert: ['Insert', 'Inserts'], BIB: ['BIB', 'BIBs'], bag: ['Bag', 'Bags'],
+ pack: ['Pack', 'Packs'], package: ['Package', 'Packages'], container: ['Container', 'Containers'],
+ can: ['Can', 'Cans'], bottle: ['Bottle', 'Bottles']
+};
+const USABLE_PORTION_SOURCES = new Set(['pack_based', 'pack_volume_based', 'pack_based_equivalent_input']);
+const USABLE_INSERT_SOURCES = new Set(['reported_store_measurement', 'reported_store_fill_rule']);
+function physicalPortion(unit, field, factor, detail='') {
+ const inputLabel = PORTION_UNITS[unit][1] + ' remaining';
+ return {
+  type: 'portion', id: unit.toLowerCase() + '_remaining', label: detail ? inputLabel + ' · ' + detail : inputLabel,
+  inputLabel, unit, field, factor
+ };
+}
+function sourceFactor(field, allowedStatuses) {
+ if (!field || !field.case_conversion_allowed || !allowedStatuses.has(field.conversion_status)) return null;
+ const factor = Number(field.units_per_case);
+ return Number.isFinite(factor) && factor > 0 ? factor : null;
+}
+function insertPortion(field) {
+ const detail = field ? field.mode_label.replace(/^Full\s+/i, '').replace(/\bpans?\b/i, 'insert') : '';
+ return physicalPortion('insert', field, sourceFactor(field, USABLE_INSERT_SOURCES), detail);
+}
+function bibPortion(item, p) {
+ const validPack = p && Object.hasOwn(VOLUME, p.unit);
+ const field = {
+  conversion_status: validPack ? 'pack_volume_based' : 'unknown',
+  conversion_provenance: validPack ? 'BIBs per source catalog case: ' + item.pack : 'BIB case pack unconfirmed.'
+ };
+ return physicalPortion('BIB', field, validPack ? p.n : null);
+}
+function physicalQuantity(mode, values) {
+ const literal = String(values.qty ?? '');
+ const quantity = number(literal);
+ if (quantity === null) throw Error('Enter the amount remaining');
+ const field = mode.field;
+ const raw = {
+  quantity, quantity_text: literal, unit: mode.unit,
+  quantity_basis: Number.isInteger(quantity) ? 'whole_units_counted' : 'portion_remaining',
+  conversion_status: field?.conversion_status || 'unconfirmed', units_per_case: mode.factor,
+  conversion_provenance: field?.conversion_provenance || 'No verified conversion for this product, location and container.'
+ };
+ if (field?.field_id) raw.field_id = field.field_id;
+ if (field?.source_fields) raw.source_fields = field.source_fields;
+ if (field?.mode_label) raw.source_unit_label = field.mode_label;
+ return {
+  raw, case_equivalent: mode.factor === null ? null : round(quantity / mode.factor),
+  estimate: quantity > 0 && (mode.unit === 'insert' || !!field?.estimate)
+ };
+}
+function modes(item,group){const p=pack(item);const out=[];const stored=group.fields.some(f=>f.kind==='case');
+ const prepared = group.fields.some(f => f.kind === 'prepped');
+ const bib = /\bBIB\b|bag.in.box/i.test(item.name);
+ const insertField = group.fields.find(f => f.count_unit === 'pan');
+ const defaultInsert = !!insertField || group.allow_insert || (prepared && (item.allow_insert || /avocado pulp/i.test(item.name)));
+ if (bib) out.push(bibPortion(item,p));
+ if (defaultInsert) out.push(insertPortion(insertField));
+ if(stored&&p){out.push({id:'cases_loose',label:'Full cases + loose '+(p.unit==='ct'&&p.n===1?'pieces':'packs / units'),type:'parts',pack:p});
+  if(['kg','g','lb'].includes(p.unit))out.push({id:'cases_packs_weight',label:'Full cases + sealed packs + loose weight',type:'mass',pack:p,allowCases:true});
+  if(VOLUME[p.unit]&&p.n===1&&/\bBIB\b|bag.in.box/i.test(item.name))out.push({id:'cases_volume',label:'Full bags + measured remaining liquid',type:'volume',pack:p});
+ }
+ // oz is not automatically interpreted as mass except where the original prepared-stock mode explicitly describes a weighted pack.
+ const massField=group.fields.find(f=>f.case_conversion_allowed&&!f.estimate&&(f.count_unit==='lb'||(f.conversion_status==='pack_based'&&/(?:\bkg\b|\bg\b|\blb\b|\boz\b)/i.test(f.mode_label))));
+ if(!stored&&p&&MASS[p.unit]&&massField){out.push({id:'packs_weight',label:'Sealed packs + loose weight',type:'mass',pack:p});}
+ const portionIds = new Set();
+ // An open inner pack can also be recorded at its storage location if this same
+ // catalog explicitly gives that physical unit and it matches the declared case pack.
+ const portionFields = stored && p && !bib ? (item.groups || []).flatMap(g => g.fields).filter(f =>
+  ['bag','pack','package','container','can'].includes(f.count_unit) && sourceFactor(f, USABLE_PORTION_SOURCES) === p.n
+ ) : prepared ? group.fields : [];
+ for (const f of portionFields) {
+  if (!['bag','pack','package','container','can','bottle'].includes(f.count_unit)) continue;
+  const mode = physicalPortion(f.count_unit, f, sourceFactor(f, USABLE_PORTION_SOURCES), f.mode_label);
+  if (portionIds.has(mode.id)) continue;
+  out.push(mode);
+  portionIds.add(mode.id);
+ }
+ for(const f of group.fields){
+  // A verified stored pack defaults to physical counts. Do not invite ambiguous fractions of a case.
+  if(stored&&p&&f.kind==='case')continue;
+  // A prepared pack with explicit weight uses the clearer combined mode instead of a pack-equivalent input.
+  if(!stored&&out.some(x=>x.type==='mass')&&f===massField)continue;
+  out.push({id:f.field_id,label:f.case_conversion_allowed?(f.mode_label.replace(/pack(?:age)?-equivalents?/ig,'packs (number of packs, not weight)').replace(/bag-equivalents?/ig,'bags (number of bags, not weight)').replace(/container-equivalents?/ig,'containers (number of containers, not weight)')):f.mode_label,type:'original',field:f,legacyOnly: f.count_unit === 'pan' || portionIds.has(f.count_unit + '_remaining')});
+ }
+ // Inserts with no size/fill reference still have a useful physical count.
+ // These are secondary to the ordinary count method for other prepared foods.
+ if (prepared && !defaultInsert && !bib && ['FRONT','COOLER'].includes(group.section)) out.push(insertPortion(null));
+ // Unknown or unsupported catalog conversions are retained for review, never fabricated.
+ out.push({id:'raw',label:'Record actual quantity and unit (review required)',type:'raw'});
+ return out;
+}
+function evaluate(mode,values){const v=values||{};let cases=null,raw={},estimate=false;const requireSome=(...ns)=>{if(ns.every(n=>n===null))throw Error('Enter a quantity or mark none here');};
+ if(mode.type==='portion')return physicalQuantity(mode,v);
+ if(mode.type==='parts'){const p=mode.pack;const full=number(v.full,true),loose=number(v.loose,true),pieces=p.unit==='ct'&&p.n>1?number(v.pieces,true):null;requireSome(full,loose,pieces);const perCase=p.unit==='ct'?p.n*p.size:p.n;const perLoose=p.unit==='ct'&&p.n>1?p.size:1;const total=(full??0)*perCase+(loose??0)*perLoose+(pieces??0);cases=total/perCase;raw={full_cases:full??0,loose_units:loose??0,loose_pieces:pieces??0,pack:p};}
+ else if(mode.type==='mass'){const p=mode.pack;const full=mode.allowCases?number(v.full,true):null,sealed=number(v.sealed,true),weight=number(v.weight);requireSome(full,sealed,weight);const unit=v.unit||'g';if(!MASS[unit])throw Error('Choose a weight unit');const grams=((full??0)*p.n+(sealed??0))*p.size*MASS[p.unit]+(weight??0)*MASS[unit];cases=grams/(p.n*p.size*MASS[p.unit]);raw={full_cases:full??0,sealed_packs:sealed??0,loose_weight:weight??0,weight_unit:unit,pack:p};}
+ else if(mode.type==='volume'){const p=mode.pack,full=number(v.full,true),loose=number(v.volume);requireSome(full,loose);const unit=v.unit||'l';if(!VOLUME[unit])throw Error('Choose a volume unit');const ml=(full??0)*p.n*p.size*VOLUME[p.unit]+(loose??0)*VOLUME[unit];cases=ml/(p.n*p.size*VOLUME[p.unit]);raw={full_cases:full??0,loose_volume:loose??0,volume_unit:unit,pack:p};}
+ else if(mode.type==='original'&&mode.field.count_unit==='pan')return physicalQuantity(insertPortion(mode.field),v);
+ else if(mode.type==='original'){const qty=number(v.qty);requireSome(qty);const f=mode.field;cases=f.case_conversion_allowed&&Number(f.units_per_case)>0?qty/f.units_per_case:null;raw={quantity:qty,unit:f.count_unit,field_id:f.field_id};estimate=!!f.estimate;}
+ else if(mode.type==='raw'){const qty=number(v.qty);requireSome(qty);const unit=String(v.unit??'').trim();if(!unit)throw Error('Enter the unit on the package or scale');raw={quantity:qty,quantity_text:String(v.qty),unit,custom_unit:true};}
+ else throw Error('Unknown counting method');
+ return {raw,case_equivalent:cases===null?null:round(cases),estimate};
+}
+// FOOD-01 §8.8 confirms this bottle conversion for the fictional founder test.
+function quantitySummary(item, result) {
+ const cases = result.case_equivalent;
+ if (result.raw?.custom_unit) return result.raw.quantity + ' ' + result.raw.unit + ' · case conversion pending';
+ if (result.raw?.quantity_text !== undefined && Object.hasOwn(PORTION_UNITS, result.raw.unit)) {
+  const raw = result.raw;
+  const names = PORTION_UNITS[raw.unit];
+  const name = names[raw.quantity > 0 && raw.quantity <= 1 ? 0 : 1];
+  const amount = Number(raw.quantity) + ' ' + (raw.unit === 'BIB' ? name : name.toLowerCase());
+  if (cases === null) return amount + ' · case conversion pending';
+  const suffix = cases === 1 ? ' case' : ' cases';
+  return amount + ' · ' + (result.estimate ? 'about ' : '') + Number(cases.toFixed(5)) + suffix;
+ }
+ if (cases === null) return 'Raw quantity retained; conversion pending';
+ const caseLabel = Number(cases.toFixed(5)) + ' calculated ' + (cases === 1 ? 'case' : 'cases');
+ return caseLabel;
+}
+function newEntry(mode){return {active:mode.id,values:{},status:'uncounted'};}
+function changeMode(entry,id){return {...entry,active:id,status:entry.status==='none'?'none':(entry.values[id]?'counted':'uncounted')};}
+function edit(entry,patch){return {...entry,status:'counted',values:{...entry.values,[entry.active]:{...(entry.values[entry.active]||{}),...patch}}};}
+function changeWeightUnit(entry,unit){if(!MASS[unit])throw Error('Unknown weight unit');const old=entry.values[entry.active]||{};const previous=old.unit||'g';if(!MASS[previous])throw Error('Unknown prior weight unit');const n=number(old.weight);return edit(entry,{unit,weight:n===null?'':String(round(n*MASS[previous]/MASS[unit]))});}
+function changeVolumeUnit(entry,unit){if(!VOLUME[unit])throw Error('Unknown volume unit');const old=entry.values[entry.active]||{};const previous=old.unit||'l';if(!VOLUME[previous])throw Error('Unknown prior volume unit');const n=number(old.volume);return edit(entry,{unit,volume:n===null?'':String(round(n*VOLUME[previous]/VOLUME[unit]))});}
+function assess(item,group,entry){if(!entry||entry.status==='uncounted')return {status:'uncounted',flags:[]};if(entry.status==='none')return {status:'none',case_equivalent:0,raw:{none_here:true},flags:[]};const mode=modes(item,group).find(m=>m.id===entry.active);if(!mode)return {status:'invalid',flags:['Unrecognized counting method']};let r;try{r=evaluate(mode,entry.values[entry.active]);}catch(e){return {status:'invalid',flags:[e.message]};}const flags=[];if(item.pack_status!=='stated_in_source_page'&&Object.values(r.raw).some(v=>typeof v==='number'&&v>0))flags.push('Catalog pack size unconfirmed');if(mode.type==='mass'&&mode.pack.unit==='oz'&&r.case_equivalent>0)flags.push('Ounce-based pack: confirm net mass rather than fluid ounces before financial use');if(r.case_equivalent===null&&Object.values(r.raw).some(v=>typeof v==='number'&&v>0))flags.push('Conversion not established');if(r.estimate&&r.case_equivalent>0)flags.push('Estimated conversion');if(mode.type==='volume'&&r.raw.loose_volume>0)flags.push('Verify measured partial liquid volume; no visual estimate assumed');const prepared=!group.fields.some(f=>f.kind==='case');if(r.case_equivalent!==null&&r.case_equivalent>(prepared?3:30))flags.push('Unusual quantity — verify against original physical stock');return {...r,status:'counted',flags};}
+function reviewRow(item, group, assessment) {
+ const row = {item_id:item.item_id, location_id:group.id, ...assessment};
+ if (item.candidate_item_ids?.length) {
+  row.candidate_item_ids = [...item.candidate_item_ids];
+  row.source_location_ids = [...(group.source_location_ids || [])];
+  row.supplier_item_id = null;
+  row.supplier_attribution = 'unresolved';
+ }
+ return row;
+}
+function review(catalog,draft){const rows=[];const flags=[];const entries=draft.entries||{};for(const item of catalog.items){let subtotal=0,positive=[];for(const g of item.groups){const r=assess(item,g,entries[g.id]);rows.push(reviewRow(item,g,r));if(r.status==='counted'&&r.case_equivalent>0){subtotal+=r.case_equivalent;positive.push(g.id);}for(const flag of r.flags)flags.push({item_id:item.item_id,location_id:g.id,flag});}if(subtotal>30)flags.push({item_id:item.item_id,flag:'Unusual total stock — verify'});if(positive.length===1&&item.groups.length>1&&subtotal>3)flags.push({item_id:item.item_id,flag:'All substantial stock in one location — check for consolidation or omission'});if(positive.length&&item.related_item_ids.some(id=>catalog.items.some(i=>i.item_id===id&&i.groups.some(g=>(assess(i,g,entries[g.id]).case_equivalent||0)>0))))flags.push({item_id:item.item_id,flag:'Related SKU also counted — verify distinct physical stock'});}
+ const missing=draft.missing||[];if(missing.length)flags.push({flag:'Unlisted products require mapping'});const complete=rows.every(r=>['counted','none'].includes(r.status));return {rows,flags,completed:rows.filter(r=>['counted','none'].includes(r.status)).length,total:rows.length,complete,food_cost_eligible:false,quality_state:!complete?'incomplete':flags.length?'review_required':'awaiting_approval'};
+}
+const api={number,pack,modes,evaluate,quantitySummary,newEntry,changeMode,edit,changeWeightUnit,changeVolumeUnit,assess,review};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.InventoryV4=api;
+})(globalThis);
+</script><script>
+(()=>{'use strict';const api=InventoryV4,catalogs=JSON.parse(document.getElementById('catalogs').textContent),$=id=>document.getElementById(id),clone=x=>JSON.parse(JSON.stringify(x));let store='practice',draft,revision=0,dirty=false,localOK=false,blocked=false,timer=null,sending=false,pending=null,retryCount=0,unreadableLocal=null,token='',syncEnabled=false,session=0;const cards=new Map();const hosted=false; $('store').value=store; let scopeKey='offline'; const previousKey=()=>`nowops.inventory.v4.public-practice.${store}.2026-12-08.${scopeKey}`;
+const key=()=>previousKey()+'.rc3';const fresh=()=>({schema:'nowops.inventory.v4.public-practice',store_id:store,catalog_hash:catalogs[store].baseline_catalog_sha256,count_date:'2026-12-08',counter:'',entries:{},missing:[]});function valid(d){return d&&d.schema==='nowops.inventory.v4.public-practice'&&d.store_id===store&&d.count_date==='2026-12-08'&&d.catalog_hash===catalogs[store].baseline_catalog_sha256&&d.entries&&typeof d.entries==='object'&&Array.isArray(d.missing);}function notice(t){$('message').textContent=t||'';}
+function status(){const n=$('save-status');n.className='status '+(localOK&&!dirty&&syncEnabled&&revision>0&&!blocked?'good':'warn');n.textContent=blocked?'Draft conflict — local work retained; download a copy before restoring':!localOK?(syncEnabled&&!dirty&&revision>0?'Server confirmed · device save unavailable':'Device save unavailable — download a copy before leaving'):!syncEnabled?'Saved on this device only · server recovery not connected':dirty?(sending?'Saving to test server…':'Saved on device · server confirmation pending'):revision>0?'Saved on test server + device · revision '+revision:'New draft · no server revision yet';}
+function saveLocal(){try{const v=JSON.stringify({draft,revision,dirty,pending});localStorage.setItem(key(),v);localOK=localStorage.getItem(key())===v;}catch(e){localOK=false;}status();}
+function loadLocal(){draft=fresh();revision=0;dirty=false;pending=null;blocked=false;localOK=false;retryCount=0;unreadableLocal=null;try{let original=localStorage.getItem(key());
+
+unreadableLocal=original;const s=JSON.parse(original||'null');if(s){if(!valid(s.draft))throw Error('Saved draft has a different catalog or scope.');draft=s.draft;revision=Number.isSafeInteger(s.revision)?s.revision:0;dirty=!!s.dirty;pending=s.pending||null;}unreadableLocal=null;}catch(e){blocked=true;notice('Existing device draft could not be read. It has not been replaced. Download your work before resetting.');}if(!blocked)saveLocal();else{status();if(syncEnabled)$('restore').classList.remove('gone');}}
+function changed(){if(blocked){notice('Draft conflict: download local work and restore server draft before editing.');return;}dirty=true;saveLocal();progress();clearTimeout(timer);if(syncEnabled)timer=setTimeout(sync,350);}
+function sync(){}
+function el(tag,text,cl){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cl)n.className=cl;return n;}function entry(i,g){return draft.entries[g.id]||api.newEntry(api.modes(i,g)[0]);}function progress(){const r=api.review(catalogs[store],draft);$('progress').textContent=`${r.completed} of ${r.total} locations counted · ${flagCount(r.flags)}`;$('bar').style.width=(100*r.completed/r.total)+'%';if(!$('review-panel').classList.contains('gone'))renderReview(r);}
+function filter(){const itemFlags=new Set();if($('filter').value==='review'){for(const flag of api.review(catalogs[store],draft).flags){if(flag.item_id&&!flag.location_id&&needsCounter(flag.flag))itemFlags.add(flag.item_id);}}const search=$('search').value.toLowerCase(),area=$('area').value,filter=$('filter').value;for(const {item,card,groups} of cards.values()){const matches=[item.name,item.item_id,item.short].join(' ').toLowerCase().includes(search);let any=false;for(const {group,node} of groups){const r=api.assess(item,group,entry(item,group));node.hidden=(area!=='ALL'&&group.section!==area)||(filter==='unfinished'&&['counted','none'].includes(r.status))||(filter==='review'&&!r.flags.some(needsCounter)&&!itemFlags.has(item.item_id));if(!node.hidden)any=true;}card.hidden=!matches||!any;}}
+function productName(item) {
+ return item.name.replace(/\s*\((?:movement code\s+)?\d{6,}\)/gi,'').trim();
+}
+const costingChecks = new Set(['Catalog pack size unconfirmed','Conversion not established','Estimated conversion','Unlisted products require mapping']);
+function needsCounter(flag) {
+ return !costingChecks.has(flag) && !flag.startsWith('Ounce-based pack');
+}
+function flagCount(flags) {
+ const count=flags.filter(row=>needsCounter(row.flag)).length;
+ return count+' review '+(count===1?'flag':'flags');
+}
+function managerFlag(flag) {
+ if (flag.startsWith('Related SKU also counted')) return 'Check whether the same stock was entered twice.';
+ if (flag.startsWith('Ounce-based pack')) return 'Count saved. The pack weight needs confirmation for Food Cost.';
+ return flag;
+}
+function earlierEntries(group) {
+ return (group.source_location_ids || []).flatMap(id => {
+  const prior=draft.entries[id];
+  if (!prior || prior.status==='uncounted') return [];
+  if (prior.status==='none') return ['Marked empty'];
+  const values=prior.values?.[prior.active] || {};
+  const labels={full:'full cases',loose:'loose units',pieces:'pieces',sealed:'sealed packs',weight:'weight',volume:'volume',qty:'quantity'};
+  const original=Object.entries(labels)
+   .filter(([key])=>values[key]!==undefined && values[key]!=='')
+   .map(([key,label])=>label+' '+values[key])
+   .join(', ');
+  const historicMode = group.fields.flatMap(field=>field.source_fields || []).find(field=>field.field_id===prior.active)?.mode_label;
+  const unit = values.unit || historicMode || (prior.active==='packs_weight' || prior.active==='cases_packs_weight'?'g':prior.active==='cases_volume'?'L':'');
+  return [original ? original+(unit?' ('+unit+')':'') : 'Earlier entry retained'];
+ });
+}
+function render() {
+ cards.clear(); $('items').replaceChildren();
+ $('counter').value=draft.counter; $('missing').value=draft.missing.join('\n');
+ const items=[...catalogs[store].items].sort((a,b)=>productName(a).localeCompare(productName(b)));
+ for (const item of items) {
+  const card=el('article',undefined,'item');
+  card.append(el('h3',productName(item)));
+  if(item.pack)card.append(el('p',item.pack,'pack'));
+  const views=[];
+  for (const group of item.groups) {
+   const node=el('section',undefined,'location');
+   card.append(node); views.push({group,node}); renderLocation(item,group,node);
+  }
+  cards.set(item.item_id,{item,card,groups:views}); $('items').append(card);
+ }
+ progress(); filter();
+}
+function renderLocation(item,g,node){node.replaceChildren();let e=entry(item,g);const modes=api.modes(item,g),m=modes.find(x=>x.id===e.active)||modes[0];const head=el('div',undefined,'lochead');head.append(el('strong',g.section+' · '+g.label),el('span','', 'badge'));node.append(head);const stateLabel=head.lastChild;const modeLabel=el('label','How are you counting?');const select=el('select');for(const option of modes.filter(option=>!option.legacyOnly||option.id===e.active)){const o=el('option',option.label);o.value=option.id;select.append(o);}select.value=m.id;select.disabled=modes.length===1||blocked;modeLabel.append(select);node.append(modeLabel);const priorNote=el('p','','subtle');
+const previous=earlierEntries(g);
+if(previous.length) {
+ const history=el('details');
+ history.append(el('summary',previous.length===1?'Earlier count at this location':'Earlier counts at this location'));
+ for(const prior of previous)history.append(el('p',prior,'subtle'));
+ node.append(history);
+ priorNote.textContent='Enter the total physically here once to confirm this location.'; node.append(priorNote);
+}
+const fields=el('div',undefined,'mode-fields');node.append(fields);const values=e.values[m.id]||{};function set(p){if(blocked)return;draft.entries[g.id]=api.edit(entry(item,g),p);changed();refresh();}function input(k,label,integer=false){const wrap=el('label',label),n=el('input');n.type='text';n.inputMode=integer?'numeric':'decimal';n.autocomplete='off';n.value=values[k]??'';n.placeholder='—';n.disabled=blocked;wrap.append(n);fields.append(wrap);n.addEventListener('input',()=>set({[k]:n.value}));}function selectUnit(k,label,opts,defaultValue){const wrap=el('label',label),n=el('select');for(const [v,t] of opts){const o=el('option',t);o.value=v;n.append(o);}n.value=values[k]||defaultValue;wrap.append(n);fields.append(wrap);n.disabled=blocked;n.addEventListener('change',()=>{if(blocked)return;try{draft.entries[g.id]=m.type==='mass'?api.changeWeightUnit(entry(item,g),n.value):m.type==='volume'?api.changeVolumeUnit(entry(item,g),n.value):api.edit(entry(item,g),{[k]:n.value});changed();renderLocation(item,g,node);}catch(err){notice(err.message);n.value=entry(item,g).values[m.id]?.unit||defaultValue;}});}
+if(m.type==='portion'){
+ input('qty',m.inputLabel);
+ fields.lastChild.lastChild.placeholder='e.g. .5, .35, 1.25';
+}else if(m.type==='parts'){const p=m.pack;input('full','Full cases',true);input('loose',p.unit==='ct'&&p.n===1?'Loose pieces':p.unit==='ct'?'Sealed inner packs':'Loose units / sealed packs',true);if(p.unit==='ct'&&p.n>1)input('pieces','Loose individual pieces',true);}else if(m.type==='mass'){if(m.allowCases)input('full','Full cases',true);input('sealed','Sealed packs outside full cases',true);input('weight','Loose weight');selectUnit('unit','Weight unit',[['g','grams'],['kg','kilograms'],['lb','pounds'],['oz','ounces']],'g');}else if(m.type==='volume'){input('full','Full bags',true);input('volume','Measured remaining liquid');selectUnit('unit','Volume unit',[['l','litres'],['ml','millilitres']],'l');}else{input('qty',m.type==='original'?m.label:'Actual quantity');if(m.type==='raw'){const wrap=el('label','Actual unit'),n=el('input');n.value=values.unit||'';n.placeholder='e.g. lb, bags';n.disabled=blocked;wrap.append(n);fields.append(wrap);n.addEventListener('input',()=>set({unit:n.value}));}}
+const total=el('p','','subtle'),warning=el('p','','flag');node.append(total,warning);const buttons=el('div',undefined,'actions'),none=el('button','Not stocked here'),reopen=el('button','Mark not counted');buttons.append(none,reopen);node.append(buttons);none.disabled=reopen.disabled=blocked;none.addEventListener('click',()=>{if(blocked)return;const current=entry(item,g);if(current.status==='counted'&&!confirm('Mark this location empty? Its previous entry will remain in the draft history.'))return;draft.entries[g.id]={...current,status:'none'};changed();renderLocation(item,g,node);filter();});reopen.addEventListener('click',()=>{if(blocked)return;draft.entries[g.id]={...entry(item,g),status:'uncounted'};changed();renderLocation(item,g,node);filter();});select.addEventListener('change',()=>{if(blocked)return;draft.entries[g.id]=api.changeMode(entry(item,g),select.value);changed();renderLocation(item,g,node);});function refresh(){const current=entry(item,g),r=api.assess(item,g,current);priorNote.hidden=!previous.length || r.status!=='uncounted';stateLabel.textContent=r.status==='none'?'None here':r.status==='counted'?'Counted':r.status==='invalid'?'Check entry':'Not counted';none.setAttribute('aria-pressed',String(r.status==='none'));total.textContent=r.status==='none'?'Confirmed no stock at this location':r.status==='counted'?api.quantitySummary(item,r):r.status==='invalid'?'Correct or mark not counted':'Enter stock or mark none here';const prior=Object.keys(current.values).filter(id=>id!==current.active);const visible=r.flags.filter(needsCounter);warning.textContent=visible.map(managerFlag).join(' · ')+(prior.length?(visible.length?' · ':'')+'Previous counting method retained; only the selected method is counted.':'');warning.hidden=!warning.textContent;}refresh();}
+$('counter').addEventListener('input',()=>{if(!blocked){draft.counter=$('counter').value;changed();}});$('missing').addEventListener('input',()=>{if(!blocked){draft.missing=$('missing').value.split('\n').filter(s=>s.trim());changed();}});for(const id of ['search','area','filter'])$(id).addEventListener(id==='search'?'input':'change',filter);$('store').addEventListener('change',()=>{if(syncEnabled)return;store=$('store').value;loadLocal();render();});$('backup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({draft,revision,pending,unreadable_device_storage:unreadableLocal,review:api.review(catalogs[store],draft)},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(blob);a.download=`TEST_ONLY_inventory_${store}_draft.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);});function renderReview(r){const panel=$('review-panel');panel.replaceChildren(el('h2','Test count review'),el('p',`${r.completed}/${r.total} locations complete · ${flagCount(r.flags)} · ${r.complete?'all locations counted':'incomplete'}`),el('p','Not approved for Food Cost. No live submission will be sent.','flag'));const counted = r.rows.filter(row => row.status === 'counted');
+if (counted.length) {
+ panel.append(el('h3','Entered counts'));
+ for (const row of counted) {
+  const view = cards.get(row.item_id), group = view.groups.find(v => v.group.id === row.location_id).group;
+  panel.append(el('p',productName(view.item)+' · '+group.section+' · '+group.label+' — '+api.quantitySummary(view.item,row),'review-row'));
+ }
+}
+for(const flag of r.flags.filter(f=>needsCounter(f.flag))) {
+ const view=cards.get(flag.item_id);
+ const location=view?.groups.find(v=>v.group.id===flag.location_id)?.group;
+ const context=[view && productName(view.item),location && (location.section+' · '+location.label)].filter(Boolean);
+ panel.append(el('p',[...context,managerFlag(flag.flag)].join(' — '),'review-row'));
+}} $('review').addEventListener('click',()=>{const panel=$('review-panel');renderReview(api.review(catalogs[store],draft));panel.classList.remove('gone');panel.scrollIntoView({behavior:'smooth'});});window.addEventListener('online',()=>{retryCount=0;sync();});window.addEventListener('pagehide',()=>{if(!blocked)saveLocal();});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){if(!blocked)saveLocal();sync();}else if(syncEnabled&&!blocked)sync();});loadLocal();render();})();
+</script></body></html>
