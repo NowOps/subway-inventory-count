@@ -906,8 +906,8 @@ ul, ol { padding-left: 22px; }
   let model;
   function message(text,error=false){nodes['app-message'].textContent=text;nodes['app-message'].className=error?'app-message error':'app-message';nodes['app-message'].hidden=!text;}
   const previousSavedDate=window.NowOpsCountDate?NowOpsCountDate.previousSavedDate(storage,config.catalog.store_id,demo):'';
-  const countDate=window.NowOpsCountDate?NowOpsCountDate.resolveCountDate({now:new Date(),search:location.search,config}):'';
-  try {if(!window.NowOpsCountDate)throw new Error('The count date helper did not load. Refresh this page.');if(!NowOpsInventory.validDate(countDate))throw new Error('Choose a valid count date.');model=NowOpsInventory.create(config,{storage,demo,date:countDate});} catch(e) {message(e.message,true);byId('review').disabled=true;return;}
+  const countDate=window.NowOpsCountDate?NowOpsCountDate.resolveCountDate({search:location.search,hash:location.hash,session:session,storeId:config.catalog.store_id,demo:demo,config:config}):'';
+  try {if(!window.NowOpsCountDate)throw new Error('The count date helper did not load. Refresh this page.');if(!NowOpsInventory.validDate(countDate))throw new Error(NowOpsCountDate.MISSING_DATE_MESSAGE);model=NowOpsInventory.create(config,{storage,demo,date:countDate});} catch(e) {message(e.message||NowOpsCountDate.MISSING_DATE_MESSAGE,true);byId('review').disabled=true;return;}
   const itemMap=new Map(model.catalog.items.map(i=>[i.item_id,i])),fieldMap=new Map(model.catalog.fields.map(f=>[f.field_id,f]));
   const cards=new Map();let section='ALL',reviewSnapshot=null,reviewTransport=null,partIndex=0;
   const el=(tag,className,text)=>{const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;return n;};
@@ -1010,6 +1010,7 @@ ul, ol { padding-left: 22px; }
   byId('copy-part').addEventListener('click',async()=>{if(!ensureTransport())return;const text=reviewTransport.parts[partIndex];try{if(!navigator.clipboard)throw new Error('Clipboard unavailable');await navigator.clipboard.writeText(text);nodes['copy-status'].textContent='Part '+(partIndex+1)+' copied. Paste it into the agreed inventory chat. Receipt is not confirmed here.';}catch(e){nodes['part-text'].focus();nodes['part-text'].select();nodes['copy-status'].textContent='Select and copy the text above, then paste it into your inventory chat.';}});
   byId('open-whatsapp').addEventListener('click',()=>{if(!ensureTransport())return;nodes['copy-status'].textContent='Choose the agreed inventory chat and send this part. Return here for the next part.';window.open('https://wa.me/?text='+encodeURIComponent(reviewTransport.parts[partIndex]),'_blank','noopener,noreferrer');});
   window.addEventListener('beforeunload',event=>{if(submission.isPending()||(!model.saveStatus().ok&&model.state().sequence)){event.preventDefault();event.returnValue='';}});
+  window.addEventListener('pageshow',()=>{try{model.persist();}catch(e){}});
   hydrate();const setupProblem=submission.setupError();const staleNotice=previousSavedDate&&previousSavedDate!==model.state().date?'Started a new count for '+model.state().date+'. A saved count for '+previousSavedDate+' is still on this device and was not opened.':'';if(setupProblem)message((staleNotice?staleNotice+' ':'')+setupProblem,true);else if(staleNotice)message(staleNotice);window.NowOpsInventoryApp={model,submitInventory,review:prepareSubmission,saveBackup,delivery,submission};
 })();
 
